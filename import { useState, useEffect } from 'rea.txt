@@ -1,0 +1,75 @@
+import { useState, useEffect } from 'react';
+
+const PomodoroTimer = () => {
+  const [time, setTime] = useState(25 * 60); // 25 minutes in seconds
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    let interval = null;
+
+    if (isActive && time > 0) {
+      interval = setInterval(() => {
+        setTime((prevTime) => prevTime - 1);
+      }, 1000);
+    } else if (time === 0) {
+      setIsActive(false);
+    }
+
+    return () => clearInterval(interval);
+  }, [isActive, time]);
+
+  const handleStart = () => {
+    setIsActive(true);
+  };
+
+  const handlePause = () => {
+    setIsActive(false);
+  };
+
+  const handleReset = () => {
+    setIsActive(false);
+    setTime(25 * 60);
+  };
+
+  const formatTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center space-y-6 p-8 bg-white rounded-lg shadow-lg">
+      <h2 className="text-3xl font-bold text-gray-800">Pomodoro Timer</h2>
+      <div className="text-6xl font-mono font-semibold text-gray-700">
+        {formatTime(time)}
+      </div>
+      <div className="flex space-x-4">
+        {!isActive ? (
+          <button
+            onClick={handleStart}
+            className="px-6 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition-colors"
+          >
+            Start
+          </button>
+        ) : (
+          <button
+            onClick={handlePause}
+            className="px-6 py-2 bg-yellow-500 text-white rounded-md hover:bg-yellow-600 transition-colors"
+          >
+            Pause
+          </button>
+        )}
+        <button
+          onClick={handleReset}
+          className="px-6 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default PomodoroTimer;

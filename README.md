@@ -73,14 +73,31 @@
 ## Project Structure
 
 ```
-/
-├── src/                    # Source files
-│   ├── components/         # React components
-│   │   └── PomodoroTimer.jsx  # Pomodoro timer component
-│   └── ...
-├── public/                 # Static files
-├── package.json            # Project dependencies
-└── README.md              # Project documentation
+flowspace/
+├── backend/
+│   ├── src/
+│   │   ├── controllers/    # Route logic (e.g., taskController.js)
+│   │   ├── middleware/     # Auth, error handling
+│   │   ├── models/         # Prisma schema and client
+│   │   ├── routes/         # API endpoint definitions
+│   │   ├── utils/          # Helper functions, AI service calls
+│   │   └── app.js          # Express app setup
+│   ├── .env
+│   ├── package.json
+│   └── prisma/
+│       └── schema.prisma   # Database schema
+├── frontend/
+│   ├── src/
+│   │   ├── components/     # Reusable React components
+│   │   ├── hooks/          # Custom React hooks
+│   │   ├── pages/          # Page-level components
+│   │   ├── services/       # API calling functions
+│   │   └── styles/         # Tailwind/global CSS
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── docs/                   # Project documentation, planning, API specs
+└── README.md
 ```
 
 ## Contributing
@@ -90,7 +107,3 @@
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.

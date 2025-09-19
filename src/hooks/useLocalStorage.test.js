@@ -1,8 +1,8 @@
 /**
  * @jest-environment jsdom
  */
-const { renderHook, act } = require('@testing-library/react');
-const useLocalStorage = require('./useLocalStorage');
+import { renderHook, act } from '@testing-library/react';
+import useLocalStorage from './useLocalStorage';
 
 // Create a proper localStorage mock that actually stores data
 let storage = {};

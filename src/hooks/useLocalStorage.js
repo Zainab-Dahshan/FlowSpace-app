@@ -15,8 +15,8 @@ function useLocalStorage(key, initialValue) {
   const setValue = (value) => {
     try {
       const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
       window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      setStoredValue(valueToStore);
     } catch (error) {
       console.error(`Error setting localStorage key "${key}":`, error);
     }

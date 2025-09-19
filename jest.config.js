@@ -3,11 +3,6 @@ module.exports = {
   collectCoverage: true,
   coverageDirectory: 'coverage',
   testMatch: ['**/src/**/*.test.js'],
-  verbose: true
-};
-
-// jest.config.js
-module.exports = {
-  testEnvironment: 'jsdom',
+  verbose: true,
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.js'],
 };
